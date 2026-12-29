@@ -2,3 +2,4 @@ build/
 *.class
 .scannerwork/
 .env
+analysis/target/

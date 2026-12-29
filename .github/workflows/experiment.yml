@@ -18,3 +18,15 @@ jobs:
           mkdir -p build/classes
           javac -encoding UTF-8 -d build/classes src/Grade.java tests/GradeTest.java
           java -cp build/classes GradeTest
+  sonarjava:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: mvn -B -ntp -f analysis/pom.xml test

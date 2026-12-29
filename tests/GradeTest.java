@@ -2,7 +2,7 @@ public final class GradeTest {
     private GradeTest() {}
 
     private static boolean before(int score) {
-        if (score >= 60) {
+        if (score >= 60) { // Noncompliant
             return true;
         } else {
             return false;
