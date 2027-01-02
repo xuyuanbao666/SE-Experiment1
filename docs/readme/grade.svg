@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 252" width="1080" height="252" role="img" aria-labelledby="title desc">
+  <title id="title">Grade · Boundary test</title>
+    <desc id="desc">Scores below 0 or above 100 are rejected. Valid scores from 60 to 100 pass.</desc>
+  <defs>
+    <linearGradient id="base" x2="100%" y2="0">
+    <stop stop-color="#142438"/>
+    <stop offset="1" stop-color="#203c5b"/>
+    </linearGradient>
+    <clipPath id="frame">
+    <rect width="1080" height="252" rx="18"/>
+    </clipPath>
+
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1080" height="252" fill="url(#base)"/>
+    <text x="47" y="49" fill="#a6c9e7" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="start" letter-spacing="3">GRADE TEST    /    S1126</text>
+    <text x="44" y="115" fill="#ffffff" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="49" font-weight="700" text-anchor="start" letter-spacing="0">score &gt;= 60</text>
+    <text x="46" y="163" fill="#c7dbef" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0">101 valid scores · 2 invalid inputs</text>
+    <rect x="500" y="101" width="260" height="29" rx="6" fill="#efb35e" stroke="none" stroke-width="1" opacity="1"/>
+    <rect x="760" y="101" width="183" height="29" rx="6" fill="#73daca" stroke="none" stroke-width="1" opacity="1"/>
+    <text x="447" y="84" fill="#feb3a8" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">-1</text>
+    <path d="M440 108l14 14m0-14-14 14" fill="none" stroke="#feb3a8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+    <text x="501" y="84" fill="#fffaf1" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">0</text>
+    <path d="M501 97L501 136" fill="none" stroke="#fffaf1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+    <text x="760" y="84" fill="#fffaf1" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">60</text>
+    <path d="M760 97L760 136" fill="none" stroke="#fffaf1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+    <text x="942" y="84" fill="#fffaf1" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">100</text>
+    <path d="M942 97L942 136" fill="none" stroke="#fffaf1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+    <text x="1014" y="84" fill="#feb3a8" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">101</text>
+    <path d="M1007 108l14 14m0-14-14 14" fill="none" stroke="#feb3a8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+    <text x="628" y="173" fill="#ffcd87" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">Fail</text>
+    <text x="850" y="173" fill="#91edda" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">Pass</text>
+  </g>
+</svg>

@@ -1,22 +1,40 @@
-# 软件工程实验一 · Git 与 SonarQube
+<h1 align="center">软件工程实验一 · Git 与 SonarQube</h1>
 
-本实验分两步。先从真实的提交历史区分远程修改和分支修改，再对一段 Java 代码做行为验证与静态分析。
+<p align="center">从一次 Java 成绩判定重构出发，沿 Git 历史查看改动，再用行为测试和静态规则验证结果。</p>
+
+<p align="center">
+  <a href="src/Grade.java">成绩函数</a> &nbsp;·&nbsp; <a href="analysis/src/test/java/GradeRuleTest.java">规则测试</a> &nbsp;·&nbsp; <a href="https://github.com/xuyuanbao666/SE-Experiment1/actions/workflows/experiment.yml">检查记录</a> &nbsp;·&nbsp; <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
+  <img src="docs/readme/grade.svg" width="100%" alt="成绩边界。0 至 59 分不通过，60 至 100 分通过，负 1 和 101 均为非法输入。">
+</p>
+
+**先看边界。** 59 不通过，60 通过，−1 和 101 应当抛出异常。行为测试回答“结果有没有变”，静态检查回答“多余的分支是否还在”。
+
+| 想验证什么 | 需要准备 | 成功标志 |
+| --- | --- | --- |
+| 文件何时变化 | Git 与完整提交历史 | 能找到 dev 分支增加的那一行 |
+| 成绩判定是否等价 | JDK 17 | 101 个合法输入结果一致，2 个越界值被拒绝 |
+| 布尔返回值能否简化 | JDK 21 与 Maven | 旧方法命中一次 S1126，修正后为零 |
 
 ## 1. 核对 Git 历史
 
 | 历史节点 | 观察 |
 | --- | --- |
-| [7c011fa](https://github.com/xuyuanbao666/SE-Experiment1/commit/7c011fad9) | 增加实验文本 |
-| [011154c](https://github.com/xuyuanbao666/SE-Experiment1/commit/011154c8a) | 远程修改 README |
-| [6f8d566](https://github.com/xuyuanbao666/SE-Experiment1/commit/6f8d5664b) | 提交说明记录了 dev 分支的修改，文本新增一行 |
+| [7c011fa](https://github.com/xuyuanbao666/SE-Experiment1/commit/7c011fad96b62b5ef8497bcbcc7738684449cb7e) | 增加实验文本 |
+| [011154c](https://github.com/xuyuanbao666/SE-Experiment1/commit/011154c8ad5cb7e182d4fd197f172b30266f4207) | 远程修改 README |
+| [6f8d566](https://github.com/xuyuanbao666/SE-Experiment1/commit/6f8d5664b3c3ce3cdbb8644b76f30039fe136cda) | 提交说明记录了 dev 分支的修改，文本新增一行 |
 
 ```sh
 git fetch origin
-git log --all --graph --oneline -12
+git log --all --graph --oneline -- experiment1.txt README.md
 git diff 7c011fa 6f8d566 -- experiment1.txt
 ```
 
 预期差异中出现 `Feature update on dev branch.`。用 `git status -sb` 检查当前分支与远端的关系。单独执行 fetch 后，工作区文件保持原状。
+
+如果下载的是源码 ZIP，文件里不包含提交历史。做第一步时请用完整的 Git 克隆。后两步可以直接在源码目录进行。
 
 ## 2. 代码检查与一次修正
 
