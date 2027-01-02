@@ -42,3 +42,9 @@ mvn -B -ntp -f analysis/pom.xml test
 ```
 
 [GradeRuleTest](analysis/src/test/java/GradeRuleTest.java) uses SonarJava to expect one S1126 finding in the original method and none in the refactored file. It checks one rule offline. A full SonarQube scan needs a separate server, scanner and credentials. The project-wide quality gate has not been measured.
+
+## License
+
+The original Java implementation, regression tests, rule verification examples and lab notes are covered by the [MIT License](LICENSE).
+
+SonarJava, JUnit, Maven and other external components retain their own licenses. Course materials supplied by others are outside this grant.
