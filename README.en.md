@@ -48,3 +48,15 @@ mvn -B -ntp -f analysis/pom.xml test
 The original Java implementation, regression tests, rule verification examples and lab notes are covered by the [MIT License](LICENSE).
 
 SonarJava, JUnit, Maven and other external components retain their own licenses. Course materials supplied by others are outside this grant.
+
+### Static analysis dependencies
+
+The [Maven module](analysis/pom.xml) resolves the following components in test scope. No copies of these JARs are shipped in this repository. You can run the Java behavior checks independently.
+
+| Test dependency | Declared terms |
+| --- | --- |
+| `java-checks` and `java-checks-testkit` 8.46.0.59609 | The [parent POM](https://repo.maven.apache.org/maven2/org/sonarsource/java/java/8.46.0.59609/java-8.46.0.59609.pom) identifies [SSALv1](https://www.sonarsource.com/license/ssal/), which includes a non-competitive purpose condition |
+| `sonar-plugin-api` 14.2.0.5584 | [LGPLv3](https://repo.maven.apache.org/maven2/org/sonarsource/api/plugin/sonar-plugin-api/14.2.0.5584/sonar-plugin-api-14.2.0.5584.pom) |
+| `junit-jupiter` 5.11.4 | [EPL 2.0](https://www.eclipse.org/legal/epl-2.0/) |
+
+The project MIT license leaves these terms intact. Check each version and intended use before embedding analyzers in products, services or redistributable bundles.

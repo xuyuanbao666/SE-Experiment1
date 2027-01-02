@@ -86,3 +86,15 @@ mvn -B -ntp -f analysis/pom.xml test
 本仓库原创的成绩判定代码、回归测试、规则验证示例和实验说明采用 [MIT 许可证](LICENSE)。
 
 SonarJava、JUnit、Maven 和其他外部组件使用各自的许可。课程提供方的材料不包含在本授权中。
+
+### 静态分析组件的适用条件
+
+[分析模块](analysis/pom.xml) 通过 Maven 在测试阶段取得下列组件。仓库中没有分发这些 JAR。成绩判定的纯 Java 行为测试可以单独运行。
+
+| 测试依赖 | 核对到的许可 |
+| --- | --- |
+| `java-checks` 与 `java-checks-testkit` 8.46.0.59609 | [SonarJava 父 POM](https://repo.maven.apache.org/maven2/org/sonarsource/java/java/8.46.0.59609/java-8.46.0.59609.pom) 标注 [SSALv1](https://www.sonarsource.com/license/ssal/)，包含非竞争用途条件 |
+| `sonar-plugin-api` 14.2.0.5584 | [LGPLv3](https://repo.maven.apache.org/maven2/org/sonarsource/api/plugin/sonar-plugin-api/14.2.0.5584/sonar-plugin-api-14.2.0.5584.pom) |
+| `junit-jupiter` 5.11.4 | [EPL 2.0](https://www.eclipse.org/legal/epl-2.0/) |
+
+本项目的 MIT 许可不改变这些依赖的使用条件。若将分析器集成到产品、托管服务或包含依赖的分发包，请先核对对应版本的许可及用途。
